@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PropelAI
 
-## Getting Started
+AI-assisted workflow for **analyzing RFPs** and **drafting proposal responses** for startups selling into government and enterprise buyers. Upload or try a demo, get fit scoring, then generate section-level narrative with smart model routing.
 
-First, run the development server:
+## Features
+
+- **RFP intake** — PDF upload, paste, or curated government PDF demos
+- **Company profile** — Onboarding and local storage for your pitch data
+- **Scoring** — Dimension scores and win-probability style output (TokenRouter)
+- **Generation** — Section writers with a “fast” (ChatGPT mini / GPT-4o mini) path vs full-quality routing
+- **Analyze dashboard** — Live feed, fit summary, and export-friendly response areas
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) (App Router), React, TypeScript, Tailwind CSS
+- [shadcn/ui](https://ui.shadcn.com/) components
+- Server routes under `app/api/*` (parse, score, generate) using **environment-based API keys** only — **never** committed to git
+
+## Getting started
+
+```bash
+git clone https://github.com/Ashna16/PropelAI_Sell-to-Companies.git
+cd PropelAI_Sell-to-Companies
+npm install
+```
+
+### Environment variables
+
+**Do not commit real keys.** This repo only ships [`.env.example`](./.env.example) (placeholders). Copy it and fill in locally:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Purpose |
+| -------- | ------- |
+| `TOKENROUTER_API_KEY` | TokenRouter API key (required for score + generate) |
+| `TOKENROUTER_BASE_URL` | Base URL (default in example; override if your account uses a different host) |
+| `TOKENROUTER_LIGHT_GEN_MODEL` / `TOKENROUTER_LOW_MODEL` / `TOKENROUTER_HIGH_MODEL` | Optional model overrides |
+| `RUNPOD_API_KEY` | If you wire RunPod for PDF/parse tasks in your deployment |
+
+`.env`, `.env.local`, and other `.env*` files are **gitignored** by design.
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| ------- | ----------- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Start production server (after `build`) |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Project layout (high level)
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx` — Landing and demo entry
+- `app/onboarding/`, `app/upload/`, `app/analyze/` — Main flows
+- `app/api/parse-rfp`, `score-rfp`, `generate-response` — Backend integration
+- `lib/` — Mock RFP data, company profile, RFP options
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Never** push `.env`, `.env.local`, or any file containing API keys
+- If a key was ever committed, **rotate** it in the provider dashboard and remove the file from git history
+- For production, set secrets in your host (e.g. Vercel / Cloud) as environment variables, not in the repo
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Private / all rights reserved unless you add an explicit license.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Repository: [github.com/Ashna16/PropelAI_Sell-to-Companies](https://github.com/Ashna16/PropelAI_Sell-to-Companies)

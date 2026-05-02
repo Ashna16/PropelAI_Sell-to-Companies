@@ -1,6 +1,7 @@
 # PropelAI
 
 AI-assisted workflow for **analyzing RFPs** and **drafting proposal responses** for startups selling into government and enterprise buyers. Upload or try a demo, get fit scoring, then generate section-level narrative with smart model routing.
+<img width="1439" height="813" alt="Screenshot 2026-05-02 at 11 15 29 AM" src="https://github.com/user-attachments/assets/6367fa8c-5959-44cb-aba2-4677c4e3850a" />
 
 ## Features
 
